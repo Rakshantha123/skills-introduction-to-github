@@ -1,0 +1,138 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --ink: #162033;
+  --muted: #69758a;
+  --brand: #4169e1;
+  --brand-dark: #2449b8;
+  --accent: #16a085;
+  --danger: #d64545;
+  --border: #dce3ee;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #edf3ff, var(--bg));
+  color: var(--ink);
+}
+
+.app-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 18px 45px rgba(31, 45, 78, 0.09);
+  padding: 22px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, #ffffff, #eaf0ff);
+}
+
+.eyebrow {
+  color: var(--brand);
+  font-weight: 800;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+}
+
+h1, h2, p { margin-top: 0; }
+h1 { font-size: clamp(2.2rem, 8vw, 4.5rem); margin-bottom: 8px; }
+h2 { margin-bottom: 16px; }
+.hero-copy { color: var(--muted); max-width: 620px; line-height: 1.6; margin-bottom: 0; }
+
+.total-pill {
+  min-width: 160px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: white;
+  padding: 18px;
+  text-align: center;
+}
+
+.total-pill span { display: block; color: #b8c4dc; font-size: 0.85rem; }
+.total-pill strong { display: block; font-size: 1.8rem; margin-top: 6px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+label { display: grid; gap: 7px; color: var(--muted); font-weight: 700; margin-bottom: 14px; }
+input, select, button {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  font: inherit;
+}
+input, select { background: #fbfdff; color: var(--ink); }
+button { background: var(--brand); color: white; border: 0; font-weight: 800; cursor: pointer; }
+button:hover { background: var(--brand-dark); }
+button.ghost { width: auto; background: #eef3ff; color: var(--brand); }
+button.danger { background: #fff0f0; color: var(--danger); width: auto; padding: 8px 11px; }
+
+.hint { color: var(--muted); font-size: 0.9rem; margin: 12px 0 0; }
+.section-header { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 10px; }
+.section-header span { color: var(--accent); font-weight: 900; }
+.inline-form { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 14px; }
+.inline-form button { width: auto; }
+.roommate-list, .expense-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.roommate-list li, .expense-item, .settlement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  background: #fbfdff;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: #e8efff;
+  color: var(--brand);
+  font-weight: 900;
+  margin-right: 10px;
+}
+
+.expenses-card, .summary-card { margin-bottom: 18px; }
+.expense-main { display: flex; align-items: center; gap: 12px; }
+.receipt-thumb { width: 58px; height: 58px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); }
+.meta { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; }
+.amount { font-weight: 900; }
+.settlements { display: grid; gap: 10px; }
+.empty { color: var(--muted); text-align: center; padding: 22px; border: 1px dashed var(--border); border-radius: 18px; }
+
+@media (max-width: 760px) {
+  .app-shell { padding: 12px; }
+  .hero, .grid { grid-template-columns: 1fr; display: grid; }
+  .total-pill { width: 100%; }
+  .section-header { align-items: flex-start; flex-direction: column; }
+  .roommate-list li, .expense-item, .settlement { align-items: flex-start; flex-direction: column; }
+  button.ghost, button.danger { width: 100%; }
+}
