@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomieSplit Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero card">
+      <div>
+        <p class="eyebrow">Shared home expenses</p>
+        <h1>RoomieSplit</h1>
+        <p class="hero-copy">A simple mobile-first tracker for roommates to add expenses, attach receipt pictures, and see an equal split instantly.</p>
+      </div>
+      <div class="total-pill">
+        <span>Total spent</span>
+        <strong id="totalSpent">$0.00</strong>
+      </div>
+    </section>
+
+    <section class="grid">
+      <form id="expenseForm" class="card form-card">
+        <h2>Add an expense</h2>
+        <label>
+          Item or bill name
+          <input id="expenseName" type="text" placeholder="Groceries, internet, cleaning supplies" required />
+        </label>
+        <label>
+          Amount
+          <input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="45.99" required />
+        </label>
+        <label>
+          Paid by
+          <select id="paidBy" required></select>
+        </label>
+        <label>
+          Receipt picture
+          <input id="receiptInput" type="file" accept="image/*" capture="environment" />
+        </label>
+        <button type="submit">Add expense</button>
+        <p class="hint">Tip: use your phone camera to attach a receipt when you add the expense.</p>
+      </form>
+
+      <section class="card roommates-card">
+        <div class="section-header">
+          <h2>Roommates</h2>
+          <span id="perPerson">$0.00 each</span>
+        </div>
+        <form id="roommateForm" class="inline-form">
+          <input id="roommateName" type="text" placeholder="Add roommate" />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="roommateList" class="roommate-list"></ul>
+      </section>
+    </section>
+
+    <section class="card summary-card">
+      <div class="section-header">
+        <h2>Who owes what?</h2>
+        <button id="clearData" class="ghost" type="button">Reset demo data</button>
+      </div>
+      <div id="settlementList" class="settlements"></div>
+    </section>
+
+    <section class="card expenses-card">
+      <h2>Expenses and receipts</h2>
+      <div id="expenseList" class="expense-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
